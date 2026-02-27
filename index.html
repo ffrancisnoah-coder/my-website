@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GODBLESS | Institute Management</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root {
+            /* Dark Green, Black, White Theme */
+            --primary: #10b981;       /* Emerald Green */
+            --primary-dark: #047857;   
+            --success: #059669;       
+            --warning: #f59e0b;       
+            --danger: #ef4444;        
+            --bg-body: #020617;       /* Very Dark Green/Black */
+            --bg-card: #064e3b;       /* Forest Green Card */
+            --text-main: #f0fdf4;       /* Off-White Text */
+            --text-muted: #a7f3d0;      
+            --border: #14532d;          
+            --sidebar-width: 260px;
+            --header-height: 64px;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --mtn-yellow: #ffcc00; --mtn-black: #000000; --orange-brand: #ff7900; --bank-blue: #003366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); height: 100vh; overflow: hidden; }
+
+        /* --- Utilities --- */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; } .gap-4 { gap: 1rem; }
+        .w-full { width: 100%; } .mb-4 { margin-bottom: 1rem; }
+        .text-sm { font-size: 0.875rem; } .font-bold { font-weight: 700; }
+        .text-primary { color: var(--primary); } .text-danger { color: var(--danger); }
+        .text-white { color: white; }
+
+        /* --- Components --- */
+        .btn {
+            padding: 0.6rem 1.2rem; border-radius: var(--radius); border: none; cursor: pointer;
+            font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;
+        }
+        .btn-primary { background: var(--primary); color: #000; } 
+        .btn-primary:hover { background: var(--primary-dark); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { background: rgba(255,255,255,0.05); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        .input-group label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; color: var(--text-muted); }
+        .form-control { 
+            width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); 
+            font-size: 1rem; 
+            background: #000000; 
+            color: var(--text-main);
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+
+        .card { 
+            background: var(--bg-card); 
+            border-radius: var(--radius); padding: 1.5rem; 
+            box-shadow: var(--shadow); 
+            border: 1px solid var(--border); 
+            color: var(--text-main);
+        }
+
+        .badge { padding: 0.25rem 0.6rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+        .badge-success { background: #065f46; color: #d1fae5; border: 1px solid #064e3b; }
+        .badge-danger { background: #450a0a; color: #fecaca; border: 1px solid #7f1d1d; }
+        .badge-warning { background: #854d0e; color: #fef3c7; border: 1px solid #713f12; }
+
+        /* --- Layout --- */
+        #login-screen { 
+            position: fixed; inset: 0; 
+            background: linear-gradient(135deg, #000 0%, #064e3b 100%); 
+            display: flex; align-items: center; justify-content: center; z-index: 1000; 
+        }
+        .login-box { 
+            background: var(--bg-card); 
+            padding: 2.5rem; 
+            border-radius: 12px; width: 100%; max-width: 400px; 
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5); 
+            text-align: center; 
+            border: 1px solid var(--border); 
+            color: white; 
+        }
+        .login-logo { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+        .role-switch { 
+            display: flex; 
+            background: #000; 
+            padding: 4px; 
+            border-radius: 8px; 
+            margin-bottom: 1.5rem; 
+            border: 1px solid var(--border); 
+        }
+        .role-option { 
+            flex: 1; padding: 8px; text-align: center; cursor: pointer; 
+            border-radius: 6px; font-size: 0.9rem; font-weight: 600; 
+            color: var(--text-muted); 
+        }
+        .role-option.active { 
+            background: var(--primary); 
+            color: #000; 
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2); 
+            font-weight: 700;
+        }
+
+        #main-layout { display: flex; height: 100vh; }
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: #0f172a; 
+            border-right: 1px solid var(--border); 
+            display: flex; 
+            flex-direction: column; 
+            transition: transform 0.3s; 
+            overflow-y: auto; 
+        }
+        .brand { 
+            height: var(--header-height); 
+            display: flex; 
+            align-items: center; 
+            padding: 0 1.5rem; 
+            font-size: 1.25rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            border-bottom: 1px solid var(--border); 
+        }
+        /* Flexbox for brand to handle long name better */
+        .brand-content { display: flex; align-items: center; flex-direction: column; justify-content: center; }
+        .brand-text { font-size: 1rem; font-weight: 800; color: var(--primary); line-height: 1.2rem; text-align: center; }
+
+        .nav-links { padding: 1.5rem 1rem; flex: 1; }
+        .nav-item { 
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; 
+            color: var(--text-muted); 
+            cursor: pointer; 
+            border-radius: var(--radius); 
+            margin-bottom: 0.5rem; 
+            transition: all 0.2s; 
+        }
+        .nav-item:hover, .nav-item.active { 
+            background: rgba(16, 185, 129, 0.15); 
+            color: var(--primary); 
+            font-weight: 600; 
+        }
+        .nav-item i { font-size: 1.2rem; }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .header { 
+            height: var(--header-height); 
+            background: var(--bg-card); 
+            border-bottom: 1px solid var(--border); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 2rem; 
+            color: var(--text-main);
+        }
+        .content-area { padding: 2rem; overflow-y: auto; flex: 1; }
+
+        /* --- Tables --- */
+        .table-container { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+        table { width: 100%; border-collapse: collapse; background: var(--bg-card); text-align: left; color: var(--text-main); }
+        th, td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        th { 
+            background: #022c22; 
+            font-weight: 600; 
+            color: var(--primary); 
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+        }
+        .student-thumb { 
+            width: 40px; height: 40px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 2px solid var(--primary); 
+        }
+
+        /* --- Radio Group --- */
+        .radio-group { display: flex; gap: 1rem; }
+        .radio-label { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; font-size: 0.9rem; color: var(--text-main); }
+        .radio-label input { accent-color: var(--primary); width: 16px; height: 16px; }
+
+        /* --- Photo Upload Preview --- */
+        .photo-preview { width: 100px; height: 100px; border-radius: 8px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px dashed var(--border); margin-top: 5px; }
+        .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-preview-large { width: 150px; height: 150px; }
+
+        /* --- Modals --- */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+        .modal-content { 
+            background: var(--bg-card); 
+            padding: 2rem; 
+            border-radius: 12px; 
+            width: 90%; 
+            max-width: 500px; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 1.5rem; 
+            border-bottom: 1px solid var(--border); 
+            padding-bottom: 1rem; 
+        }
+
+        /* --- ID Card Styling --- */
+        .id-card {
+            width: 325px; height: 205px; 
+            background: linear-gradient(135deg, #000 0%, #064e3b 100%);
+            border: 1px solid var(--primary); 
+            border-radius: 10px; 
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            margin: 0 auto 20px auto; 
+            display: flex; 
+            flex-direction: column;
+        }
+        .id-header { 
+            background: var(--primary); 
+            color: #000; 
+            height: 45px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 14px; 
+            font-weight: 900; 
+            letter-spacing: 0.5px; 
+            text-transform: uppercase; 
+            line-height: 1.2rem; /* Compressed font to fit */
+            flex-direction: column;
+        }
+        .id-body { display: flex; padding: 15px; flex: 1; }
+        .id-photo-box { 
+            width: 90px; 
+            height: 110px; 
+            background: #000; 
+            border: 1px solid var(--primary); 
+            margin-right: 15px; 
+            flex-shrink: 0; 
+        }
+        .id-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .id-details { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            font-size: 10px; 
+            line-height: 1.6; 
+            color: #fff;
+        }
+        .id-name { 
+            font-size: 14px; 
+            font-weight: bold; 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            margin-bottom: 4px; 
+        }
+        .id-row { display: flex; } 
+        .id-label { font-weight: bold; width: 55px; color: #a7f3d0; }
+        .id-footer { 
+            height: 25px; 
+            background: #000; 
+            border-top: 1px solid #333; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 10px; 
+            font-size: 9px; 
+            color: #a7f3d0; 
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body * { visibility: hidden; }
+            #id-card-container, #id-card-container * { visibility: visible; }
+            #id-card-container { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; border: none; box-shadow: none; }
+            .no-print { display: none !important; }
+            .id-card {
+                width: 85.6mm; 
+                height: 53.98mm; margin: 0; border: 1px solid var(--primary);
+                -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
+        }
+
+        /* Payment Modal (Simplified) */
+        .payment-modal { background: var(--bg-card); width: 90%; max-width: 400px; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .payment-methods { display: flex; gap: 10px; margin-bottom: 1rem; }
+        .method-tab { flex: 1; padding: 0.5rem; text-align: center; cursor: pointer; border: 2px solid transparent; border-radius: 4px; font-weight: bold; font-size: 0.8rem; background: var(--bg-body); }
+        .method-tab.active { opacity: 1; transform: scale(1.05); box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1); }
+        .tab-mtn.active { border-color: var(--mtn-yellow); background: #fff; color: var(--mtn-black); }
+        .tab-orange.active { border-color: #fff; background: var(--orange-brand); box-shadow: 0 0 0 0 2px var(--orange-brand); }
+        .tab-bank.active { border-color: #fff; background: var(--bank-blue); box-shadow: 0 0 0 0 2px var(--bank-blue); }
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid var(--primary); border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: none; margin: 0 auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(height: rotate(360deg); } }
+
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 3000; }
+        .toast { 
+            background: var(--bg-card); padding: 1rem 1.5rem; border-radius: var(--radius); 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); margin-bottom: 10px; display: flex; align-items: center; gap: 0.8rem; 
+            animation: slideIn 0.3s ease-out; 
+            border-left: 4px solid var(--primary); min-width: 300px; 
+            color: #fff;
+        }
+        .toast.error { border-left-color: var(--danger); }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        @media (max-width: 768px) { 
+            .sidebar { position: absolute; left: -100%; height: 100%; z-index: 100; box-shadow: var(--shadow); } 
+            .sidebar.open { left: 0; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <!-- Login -->
+    <div id="login-screen">
+        <div class="login-box">
+            <!-- Updated Logo Icon -->
+            <div class="login-logo"><i class="ph ph-graduation-cap"></i></div>
+            
+            <h2 class="mb-4">GODBLESS Portal</h2>
+            
+            <div class="role-switch">
+                <div class="role-option active" id="role-admin" onclick="app.switchRole('admin')">Admin</div>
+                <div class="role-option" id="role-parent" onclick="app.switchRole('parent')">Parent</div>
+            </div>
+
+            <form id="login-form">
+                <!-- Dynamic Inputs -->
+                <div id="admin-inputs">
+                    <div class="input-group"><label>Admin ID</label><input type="text" id="username" class="form-control" value="admin" required></div>
+                    <div class="input-group"><label>Password</label><input type="password" id="password" class="form-control" value="admin123" required></div>
+                </div>
+                <div id="parent-inputs" class="hidden">
+                    <div class="input-group"><label>Phone Number</label><input type="tel" id="parent-phone" class="form-control" placeholder="e.g. 677111" required></div>
+                    <div class="input-group"><label>Parent Name</label><input type="text" id="parent-name-login" class="form-control" placeholder="e.g. John Johnson" required></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full mt-4">Sign In</button>
+            </form>
+            <p class="text-sm text-muted mt-4" id="login-hint">Hint: Use admin/admin123 or Parent Phone/Name</p>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal-overlay hidden">
+        <div class="payment-modal">
+            <div class="modal-header" style="padding:1rem; margin-bottom:0;">
+                <h3>Secure Payment</h3>
+                <button class="btn btn-outline btn-sm" onclick="app.closePaymentModal()" style="border:none;"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" style="padding:1.5rem;">
+                <div style="text-align:center; font-weight:bold; font-size:1.2rem; margin-bottom:1rem;">$2,500.00 <span id="pay-student-name" class="text-sm text-muted font-normal"></span></div>
+                <div class="payment-methods">
+                    <div class="method-tab tab-mtn active" onclick="app.setPaymentMethod('mtn', this)">MTN MoMo</div>
+                    <div class="method-tab tab-orange" onclick="app.setPaymentMethod('orange', this)">Orange</div>
+                    <div class="method-tab tab-bank" onclick="app.setPaymentMethod('bank', this)">Bank</div>
+                </div>
+                <form id="payment-form" onsubmit="app.processPayment(event)">
+                    <div id="form-momo" class="pay-form"><div class="input-group"><label>Mobile Number</label><input type="tel" id="momo-phone" class="form-control" placeholder="677..." required></div></div>
+                    <div id="form-bank" class="pay-form hidden"><div class="input-group"><label>Card Number</label><input type="text" class="form-control" placeholder="0000..." required></div></div>
+                    <button type="submit" class="btn btn-primary w-full" id="btn-pay-confirm">
+                        <span id="pay-text">Pay Now</span>
+                        <div class="loader" id="pay-loader"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW STUDENT MODAL -->
+    <div id="view-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Student Details</h3>
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('view-modal').classList.add('hidden')" style="border:none;"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="flex flex-col items-center">
+                <img id="view-photo" src="" alt="Student" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:4px solid var(--primary); box-shadow: var(--shadow);">
+                <h2 id="view-name" class="mt-4 font-bold text-primary">Student Name</h2>
+                <span id="view-matric" class="badge badge-warning font-bold mb-4">Matric No</span>
+                <div class="w-full">
+                    <div class="flex justify-between py-2 border-b"><span class="text-muted">Department:</span> <span id="view-dept" class="font-bold">Dept</span></div>
+                    <div class="flex justify-between py-2 border-b"><span class="text-muted">Level:</span> <span id="view-level" class="font-bold">Level</span></div>
+                    <div class="flex justify-between py-2 border-b"><span class="text-muted">Gender:</span> <span id="view-gender" class="font-bold">Gender</span></div>
+                    <div class="flex justify-between py-2 border-b"><span class="text-muted">Parent:</span> <span id="view-parent" class="font-bold">Parent</span></div>
+                    <div class="flex justify-between py-2 border-b"><span class="text-muted">Attendance Rate:</span> <span id="view-attendance" class="font-bold text-primary">Attendance</span></div>
+                    <div class="flex justify-between py-2"><span class="text-muted">Fees:</span> <span id="view-fee" class="font-bold">Status</span></div>
+                </div>
+            </div>
+            <div class="mt-4 flex gap-2 justify-center">
+                <button class="btn btn-primary w-full" onclick="app.closeViewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT STUDENT MODAL -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Student</h3>
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('edit-modal').classList.add('hidden')" style="border:none;"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="edit-form" onsubmit="app.saveStudentEdit(event)">
+                <input type="hidden" id="edit-id">
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <div class="input-group"><label>Full Name</label><input type="text" id="edit-name" class="form-control" required></div>
+                        <div class="input-group"><label>Matric Number</label><input type="text" id="edit-matric" class="form-control" required></div>
+                        <div class="input-group"><label>Gender</label><select id="edit-gender" class="form-control"><option value="M">Male</option><option value="F">Female</option></select></div>
+                        <div class="input-group"><label>Department</label><select id="edit-dept" class="form-control" required><option value="CS">CS</option><option value="ENG">ENG</option><option value="BUS">BUS</option><option value="ART">ART</option></select></div>
+                        <div class="input-group"><label>Level</label><select id="edit-level" class="form-control" required><option value="100">100</option><option value="200">200</option><option value="300</option><option value="400">400</option></select></div>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center">
+                        <label class="mb-2 font-bold">Current Photo</label>
+                        <div class="photo-preview photo-preview-large"><img id="edit-photo-preview" src=""></div>
+                        <div class="input-group w-full mt-2"><label>Change Photo:</label><input type="file" id="edit-photo" class="form-control" accept="image/*"></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full mt-4">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ID CARD PRINT MODAL -->
+    <div id="id-card-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="text-align: center;">
+            <div class="modal-header">
+                <h3>ID Card Preview</h3>
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('id-card-modal').classList.add('hidden')" style="border:none;"><i class="ph ph-x"></i></button>
+            </div>
+            <div id="id-card-container"></div>
+            <div class="no-print flex gap-2 justify-center">
+                <button class="btn btn-outline" onclick="document.getElementById('id-card-modal').classList.add('hidden')">Cancel</button>
+                <button class="btn btn-primary" onclick="window.print()"><i class="ph ph-printer"></i> Print ID Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div id="main-layout" class="hidden">
+        <aside class="sidebar" id="sidebar">
+            <!-- Updated Brand -->
+            <div class="brand">
+                <div class="brand-content">
+                    <div class="brand-text">GODBLESS <span style="font-size: 0.8em; font-weight:400; color: var(--primary);">Higher Inst.</span>
+                </div>
+            </div>
+            <nav class="nav-links" id="dynamic-nav">
+                <!-- Nav items injected via JS -->
+            </nav>
+            <div style="padding: 1.5rem;"><button class="btn btn-outline w-full" onclick="app.logout()"><i class="ph ph-sign-out"></i> Logout</button></div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="btn btn-outline btn-sm" id="toggle-sidebar" style="border:none; font-size: 1.5rem;"><i class="ph ph-list"></i></button>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold" id="user-display-name">Admin</span>
+                    <div style="width: 32px; height: 32px; background: var(--bg-body); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="ph ph-user" style="color: var(--primary);"></i></div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                
+                <!-- DASHBOARD (Admin) -->
+                <section id="view-dashboard" class="hidden">
+                    <h2 class="mb-4">Admin Dashboard</h2>
+                    <div class="flex gap-4" style="flex-wrap: wrap;">
+                        <div class="card" style="flex:1; min-width: 200px;"><h3 class="text-muted text-sm">Students</h3><p class="font-bold" style="font-size:1.5rem;" id="dash-students">0</p></div>
+                        <div class="card" style="flex:1; min-width: 200px;"><h3 class="text-muted text-sm">Teachers</h3><p class="font-bold" style="font-size:1.5rem;" id="dash-teachers">0</p></div>
+                        <div class="card" style="flex:1; min-width: 200px;"><h3 class="text-muted text-sm">Pending Fees</h3><p class="font-bold text-danger" style="font-size:1.5rem;" id="dash-fees">0</p></div>
+                    </div>
+                </section>
+
+                <!-- PARENT DASHBOARD -->
+                <section id="view-parent-dashboard" class="hidden">
+                    <div class="mb-4">
+                        <h2>Parent Dashboard</h2>
+                        <p class="text-muted">Welcome back! Here is the academic performance of your children.</p>
+                    </div>
+
+                    <div class="flex gap-4 flex-col lg:flex-row">
+                        <!-- Children List -->
+                        <div class="card" style="flex:1; min-width: 300px;">
+                            <h3 class="mb-4">My Children</h3>
+                            <div id="parent-children-list" class="flex flex-col gap-4">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Performance Table -->
+                        <div class="card" style="flex:2;">
+                            <h3 class="mb-4">Academic Performance</h3>
+                            <div class="table-container">
+                                <table id="parent-perf-table">
+                                    <thead><tr><th>Student</th><th>Course</th><th>Grade</th><th>Status</th></tr></thead><tbody></tbody></table>
+                            </div>
+                            <div id="no-perf-msg" class="text-center text-muted py-4 hidden">No results recorded yet.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ATTENDANCE (Admin) -->
+                <section id="view-attendance" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2>Daily Attendance</h2>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="flex gap-4 items-end">
+                            <div class="input-group mb-0" style="flex:1; max-width: 250px;">
+                                <label>Select Date</label>
+                                <input type="date" id="att-date" class="form-control">
+                            </div>
+                            <button class="btn btn-primary" onclick="app.loadAttendance()"><i class="ph ph-arrows-clockwise"></i> Load Attendance</button>
+                            <button class="btn btn-success" onclick="app.saveAttendance()"><i class="ph ph-floppy-disk"></i> Save Records</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-container">
+                            <table id="attendance-table"><thead><tr><th>Student</th><th>Matric No</th><th>Status</th></tr></thead><tbody></tbody></table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STUDENTS -->
+                <section id="view-students" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2>Student Management</h2>
+                        <button class="btn btn-primary" onclick="app.focusStudentForm()"><i class="ph ph-plus"></i> Add Student</button>
+                    </div>
+                    <div class="flex gap-4 flex-col lg:flex-row">
+                        <div class="card" id="student-form-card" style="flex:1; min-width: 300px;">
+                            <h3 class="mb-4">Register Student</h3>
+                            <form id="student-form">
+                                <div class="input-group"><label style="color:#a7f3d0;">Full Name</label><input type="text" id="st-name" class="form-control" required></div>
+                                <div class="flex gap-2">
+                                    <div class="input-group w-full"><label style="color:#a7f3d0;">Matric Number</label><input type="text" id="st-matric" class="form-control" placeholder="e.g. 23/1024" required></div>
+                                    <div class="input-group w-full"><label style="color:#a7f3d0;">Gender</label><select id="st-gender" class="form-control"><option value="M">Male</option><option value="F">Female</option></select></div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <div class="input-group w-full"><label style="color:#a7f3d0;">Department</label><select id="st-dept" class="form-control" required><option value="">Select</option><option value="CS">Computer Science</option><option value="ENG">Engineering</option><option value="BUS">Business</option><option value="ART">Arts</option></select></div>
+                                    <div class="input-group w-full"><label style="color:#a7f3d0;">Level</label><select id="st-level" class="form-control" required><option value="100">100</option><option value="200</option><option value="300</option><option value="400">400</option></select></div>
+                                </div>
+                                <div class="input-group">
+                                    <label style="color:#a7f3d0;">Student Photo</label>
+                                    <input type="file" id="st-photo" class="form-control" accept="image/*">
+                                    <div class="photo-preview" id="photo-preview-box"><span class="text-muted text-sm">No Image</span></div>
+                                </div>
+                                <div class="input-group"><label style="color:#a7f3d0;">Parent</label><select id="st-parent" class="form-control"><option value="">-- Select Parent --</option></select></div>
+                                <button type="submit" class="btn btn-primary w-full">Save Student</button>
+                            </form>
+                        </div>
+                        <div class="card" style="flex:2;">
+                            <h3 class="mb-4" style="color:white;">Student Directory</h3>
+                            <div class="table-container">
+                                <table id="students-table">
+                                    <thead><tr><th>Photo</th><th>Matric No</th><th>Name</th><th>Dept</th><th>Parent</th><th>Actions</th></tr></thead><tbody></tbody></table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TEACHERS -->
+                <section id="view-teachers" class="hidden">
+                    <h2 class="mb-4">Teacher Management</h2>
+                    <div class="flex gap-4 flex-col lg:flex-row">
+                        <div class="card" style="flex:1; max-width: 350px;">
+                            <h3 class="mb-4">Add Teacher</h3>
+                            <form id="teacher-form"><div class="input-group"><label>Full Name</label><input type="text" id="te-name" class="form-control" required></div><div class="input-group"><label>Subject</label><input type="text" id="te-subject" class="form-control" required></div><button type="submit" class="btn btn-primary w-full">Add Teacher</button></form>
+                        </div>
+                        <div class="card" style="flex:2;"><div class="table-container"><table id="teachers-table"><thead><tr><th>ID</th><th>Name</th><th>Subject</th><th>Action</th></tr></thead><tbody></tbody></table></div></div>
+                    </div>
+                </section>
+
+                <!-- PARENTS -->
+                <div id="view-parents" class="hidden">
+                    <h2 class="mb-4">Parent Info</h2>
+                    <div class="card mb-4"><form id="parent-form" class="flex gap-4 items-end">
+                        <div class="input-group w-full mb-0"><label>Name</label><input type="text" id="pa-name" class="form-control" required></div>
+                        <div class="input-group w-full mb-0"><label>Relation</label><select id="pa-relation" class="form-control"><option>Father</option><option>Mother</option><option>Guardian</option></select></div>
+                        <div class="input-group w-full mb-0"><label>Phone</label><input type="tel" id="pa-phone" class="form-control" required></div>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </form></div>
+                    <div class="card"><div class="table-container"><table id="parents-table"><thead><tr><th>Name</th><th>Relation</th><th>Phone</th><th>Action</th></tr></thead><tbody></tbody></table></div></div>
+                </section>
+
+                <!-- CLASSES -->
+                <div id="view-classes" class="hidden">
+                    <h2 class="mb-4">Class Management</h2>
+                    <div class="card mb-4">
+                        <form id="class-form" class="flex gap-4 items-end flex-col md:flex-row">
+                            <div class="input-group mb-0"><label>Code</label><input type="text" id="c-code" class="form-control" required></div>
+                            <div class="input-group mb-0"><label>Title</label><input type="text" id="c-title" class="form-control" required></div>
+                            <div class="input-group mb-0"><label>Teacher</label><select id="c-teacher" class="form-control"><option value="">Select</option></select></div>
+                            <button type="submit" class="btn btn-primary">Add Course</button>
+                        </form>
+                    </div>
+                    <div class="card"><div class="table-container"><table id="courses-table"><thead><tr><th>Code</th><th>Title</th><th>Teacher</th><th>Action</th></tr></thead><tbody></tbody></table></div></div>
+                </section>
+
+                <!-- RESULTS -->
+                <div id="view-results" class="hidden">
+                    <h2 class="mb-4">Result Management</h2>
+                    <div class="card">
+                        <form id="result-form" class="flex gap-4 items-end flex-wrap mb-4" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius:8px;">
+                            <div class="input-group mb-0" style="flex:1;"><label>Student</label><select id="res-student" class="form-control"></select></div>
+                            <div class="input-group mb-0" style="flex:1;"><label>Course</label><select id="res-course" class="form-control"></select></div>
+                            <div class="input-group mb-0" style="flex:1;"><label>Grade</label><select id="res-grade" class="form-control"><option>A</option><option>B</option><option>C</option><option>F</option></select></div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+                        <div class="table-container"><table id="results-table"><thead><tr><th>Student</th><th>Course</th><th>Grade</th></tr></thead><tbody></tbody></table></div>
+                    </div>
+                </section>
+
+                <!-- FEES -->
+                <div id="view-fees" class="hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2>Fee Payments</h2>
+                        <button class="btn btn-primary" onclick="app.focusStudentForm()"><i class="ph ph-plus"></i> Add Student</button>
+                    </div>
+                    <div class="card"><div class="table-container"><table id="fees-table"><thead><tr><th>Student</th><th>Matric</th><th>Parent</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table></div></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const db = {
+            students: [
+                { id: 'ST2023001', name: 'Alice Johnson', matricNo: '23/1024', dept: 'CS', level: '200', gender: 'FeesPaid: false, photo: 'https://ui-avatars.com/?name=Alice+Johnson&background=10b981&color=fff&size=128' },
+                { id: 'ST2023002', name: 'Bob Smith', matricNo: '23/1025', dept: 'ENG', level: '300', gender: 'M', feesPaid: true, photo: 'https://ui-avatars.com/?name=Bob+Smith&background=10b981&color=fff&size=128' }
+            ],
+            parents: [ 
+                { id: 'P001', name: 'John Johnson', relation: 'Father', phone: '677111' } 
+            ],
+            teachers: [ { id: 'T001', name: 'Mr. Robert', subject: 'Mathematics' } ],
+            courses: [ 
+                { code: 'CS101', title: 'Intro to Computing', teacherId: 'T001' }, 
+                { code: 'CS102', title: 'Data Structures', teacherId: 'T001' }, 
+                { code: 'ENG201', title: 'Thermodynamics', teacherId: 'T001' } 
+            ],
+            results: [
+                { studentId: '2023001', courseCode: 'CS101', grade: 'A' },
+                { studentId: '2023001', courseCode: 'CS102', grade: 'B' },
+                { studentId: '2023002', courseCode: 'ENG201', grade: 'C' }
+            ],
+            attendance: [] 
+        };
+
+        let currentPhotoData = null;
+        let editPhotoData = null;
+        let selectedLoginRole = 'admin'; 
+        let currentUser = null;
+
+        const app = {
+            currentPayingStudent: null,
+
+            init: function() {
+                this.bindEvents();
+                this.checkAuth();
+                this.renderAll();
+                document.getElementById('att-date').valueAsDate = new Date();
+                
+                document.getElementById('st-photo').addEventListener('change', (e) => this.handlePhotoUpload(e, 'photo-preview-box', (d) => currentPhotoData = d));
+                document.getElementById('edit-photo').addEventListener('change', (e) => this.handlePhotoUpload(e, 'edit-photo-preview', (d) => editPhotoData = d));
+            },
+
+            // --- Navigation & Auth ---
+
+            navigate: function(viewId) {
+                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                const activeNav = Array.from(document.querySelectorAll('.nav-item')).find(el => el.getAttribute('onclick').includes(viewId));
+                if(activeNav) activeNav.classList.add('active');
+                document.querySelectorAll('section').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`view-${viewId}`).classList.remove('hidden');
+                this.renderAll();
+                document.getElementById('sidebar').classList.remove('open');
+            },
+
+            switchRole: function(role) {
+                selectedLoginRole = role;
+                document.querySelectorAll('.role-option').forEach(el => el.classList.remove('active'));
+                document.getElementById(`role-${role}`).classList.add('active');
+                
+                if(role === 'admin') {
+                    document.getElementById('admin-inputs').classList.remove('hidden');
+                    document.getElementById('parent-inputs').classList.add('hidden');
+                    document.getElementById('login-hint').textContent = 'Hint: Use admin/admin123';
+                } else {
+                    document.getElementById('admin-inputs').classList.add('hidden');
+                    document.getElementById('parent-inputs').classList.remove('hidden');
+                    document.getElementById('li-hint').textContent = 'Hint: Phone: 677111, Name: John Johnson';
+                }
+            },
+
+            login: function(e) {
+                e.preventDefault();
+                let success = false;
+
+                if (selectedLoginRole === 'admin') {
+                    const u = document.getElementById('username').value, p = document.getElementById('password').value;
+                    if (u === 'admin' && p === 'admin123') {
+                        localStorage.setItem('eduprime_auth', 'true');
+                        localStorage.setItem('eduprime_role', 'admin');
+                        success = true;
+                    }
+                } else {
+                    // Parent Login
+                    const phone = document.getElementById('parent-phone').value;
+                    const name = document.getElementById('parent-name-login').value;
+                    const parent = db.parents.find(p => p.phone === phone && p.name === name);
+                    
+                    if(parent) {
+                        localStorage.setItem('eduprime_auth', 'true');
+                        localStorage.setItem('eduprime_role', 'parent');
+                        localStorage.setItem('eduprime_pid', parent.id);
+                        success = true;
+                    } else {
+                        this.toast('Invalid credentials', 'error');
+                    }
+                }
+
+                if(success) {
+                    this.checkAuth();
+                    this.toast('Login successful', 'success');
+                }
+            },
+
+            logout: function() { 
+                localStorage.clear(); 
+                this.checkAuth(); 
+                this.toast('Logged out', 'success'); 
+            },
+
+            checkAuth: function() {
+                const isAuth = localStorage.getItem('eduprime_auth');
+                document.getElementById('login-screen').classList.toggle('hidden', isAuth);
+                document.getElementById('main-layout').classList.toggle('hidden', !isAuth);
+                
+                if(isAuth) {
+                    const role = localStorage.getItem('eduprime_role');
+                    if(role === 'admin') {
+                        currentUser = { name: 'Admin', role: 'admin' };
+                        document.getElementById('user-display-name').textContent = 'Admin';
+                        this.buildSidebar('admin');
+                        this.navigate('dashboard');
+                    } else {
+                        const pid = localStorage.getItem('eduprime_pid');
+                        currentUser = db.parents.find(p => p.id === pid);
+                        currentUser.role = 'parent';
+                        document.getElementById('user-display-name').textContent = currentUser.name;
+                        this.buildSidebar('parent');
+                        this.navigate('parent-dashboard');
+                    }
+                }
+            },
+
+            buildSidebar: function(role) {
+                const nav = document.getElementById('dynamic-nav');
+                let html = '';
+                
+                if (role === 'admin') {
+                    html += `<div class="nav-item" onclick="app.navigate('dashboard')"><i class="ph ph-squares-four"></i> Dashboard</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('students')"><i class="ph ph-student"></i> Students</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('teachers')"><i class="ph ph-chalkboard-teacher"></i> Teachers</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('parents')"><i class="ph-users-three"></i> Parents</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('attendance')"><i class="ph-calendar-check"></i> Attendance</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('classes')"><i class="ph-books"></i> Classes</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('results')"><i class="ph-exam"></i> Results</div>`;
+                    html += `<div class="nav-item" onclick="app.navigate('fees')"><i class="ph-currency-dollar"></i> Fee Payment</div>`;
+                } else {
+                    // Parent Sidebar
+                    html += `<div class="nav-item active" onclick="app.navigate('parent-dashboard')"><i class="ph-house"></i> Dashboard</div>`;
+                }
+                nav.innerHTML = html;
+            },
+
+            // --- Parent Dashboard Logic ---
+            renderParentDashboard: function() {
+                if(!currentUser || currentUser.role !== 'parent') return;
+
+                // 1. Get Children
+                const myChildren = db.students.filter(s => s.parentId === currentUser.id);
+                
+                // 2. Render Children Cards
+                const childrenContainer = document.getElementById('parent-children-list');
+                if(myChildren.length === 0) {
+                    childrenContainer.innerHTML = '<p class="text-muted">No students linked to your account.</p>';
+                } else {
+                    childrenContainer.innerHTML = myChildren.map(s => {
+                        const img = s.photo || `https://ui-avatars.com/?name=${s.name}&background=10b981&color=fff`;
+                        const attendance = this.calculateAttendanceRate(s.id);
+                        const feeStatus = s.feesPaid ? 'Paid' : 'Unpaid';
+                        
+                        return `
+                            <div class="card" style="margin:0; border: 1px solid var(--border);">
+                                <div class="flex items-center gap-4">
+                                    <img src="${img}" class="student-thumb" style="width: 60px; height: 60px;">
+                                    <div>
+                                        <div class="font-bold" style="color: #fff;">${s.name}</div>
+                                        <div class="text-sm text-primary">${s.dept} - Level ${s.level}</div>
+                                        <div class="flex gap-2 mt-2">
+                                            <span class="badge ${s.feesPaid ? 'badge-success' : 'badge-danger'}">Fees: ${feeStatus}</span>
+                                            <span class="badge badge-warning">Attendance: ${attendance}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                // 3. Render Performance Table (Grades)
+                const tbody = document.querySelector('#parent-perf-table tbody');
+                const noMsg = document.getElementById('no-perf-msg');
+                tbody.innerHTML = '';
+                
+                const myResults = db.results.filter(r => myChildren.some(s => s.id === r.studentId));
+                
+                if(myResults.length === 0) {
+                    noMsg.classList.remove('hidden');
+                } else {
+                    noMsg.classList.add('hidden');
+                    myResults.forEach(r => {
+                        const student = db.students.find(s => s.id === r.studentId);
+                        const course = db.courses.find(c => c.code === r.courseCode);
+                        
+                        let badgeClass = 'badge-warning';
+                        if(r.grade === 'A' || r.grade === 'B') badgeClass = 'badge-success';
+                        if(r.grade === 'F') badgeClass = 'badge-danger';
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td style="color: #fff;">${student ? student.name : 'Unknown'}</td>
+                            <td style="color: var(--text-muted);">${course ? course.title : 'Unknown'}</td>
+                            <td><span class="badge ${badgeClass}">${r.grade}</span></td>
+                            <td style="color: #a7f3d0;">${r.grade === 'A' ? 'Excellent' : (r.grade === 'B' ? 'Good' : (r.grade === 'F' ? 'Fail' : 'Average'))}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            },
+
+            // --- Common Logic ---
+
+            focusStudentForm: function() {
+                this.navigate('students');
+                const formCard = document.getElementById('student-form-card');
+                if(formCard) {
+                    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    setTimeout(() => document.getElementById('st-name').focus(), 500);
+                }
+            },
+
+            handlePhotoUpload: function(event, previewBoxId, callback) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const data = e.target.result;
+                        document.getElementById(previewBoxId).innerHTML = `<img src="${data}" alt="Preview">`;
+                        if(callback) callback(data);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            },
+
+            loadAttendance: function() {
+                const date = document.getElementById('att-date').value;
+                if(!date) return;
+                const tbody = document.querySelector('#attendance-table tbody');
+                tbody.innerHTML = '';
+                db.students.forEach(s => {
+                    const record = db.attendance.find(a => a.studentId === s.id && a.date === date);
+                    const status = record ? record.status : 'Present';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${s.name}</td><td class="font-bold" style="color: var(--primary);">${s.matricNo}</td><td><div class="radio-group"><label class="radio-label"><input type="radio" name="att-${s.id}" value="Present" ${status === 'Present' ? 'checked' : ''}> Present</label><label class="radio-label"><input type="radio" name="att-${s.id}" value="Absent" ${status === 'Absent' ? 'checked' : ''}> Absent</label><label class="radio-label"><input type="radio" name="att-${s.id}" value="Late" ${status === 'Late' ? 'checked' : ''}> Late</label></div></td>`;
+                    tbody.appendChild(tr);
+                });
+            },
+
+            saveAttendance: function() {
+                const date = document.getElementById('att-date').value;
+                if(!date) return this.toast('Please select a date', 'error');
+                db.attendance = db.attendance.filter(a => a.date !== date);
+                db.students.forEach(s => {
+                    const radios = document.getElementsByName(`att-${s.id}`);
+                    let selected = 'Present';
+                    for(let r of radios) { if(r.checked) selected = r.value; }
+                    db.attendance.push({ id: 'ATT' + Date.now() + s.id, studentId: s.id, date: date, status: selected });
+                });
+                this.toast('Attendance Saved Successfully', 'success');
+            },
+
+            calculateAttendanceRate: function(studentId) {
+                const records = db.attendance.filter(a => a.studentId === studentId);
+                if(records.length === 0) return "No Data";
+                const present = records.filter(r => r.status === 'Present' || r.status === 'Late').length;
+                return Math.round((present / records.length * 100) + "%";
+            },
+
+            viewStudent: function(id) {
+                const s = db.students.find(x => x.id === id);
+                if(!s) return;
+                const p = db.parents.find(x => x.id === s.parentId);
+                const img = s.photo || `https://ui-avatars.com/?name=${s.name}&background=10b981&color=fff&size=128`;
+                document.getElementById('view-photo').src = img;
+                document.getElementById('view-name').textContent = s.name;
+                document.getElementById('view-matric').textContent = s.matricNo;
+                document.getElementById('view-dept').textContent = s.dept;
+                document.getElementById('view-level').textContent = s.level;
+                document.getElementById('view-gender').textContent = s.gender === 'M' ? 'Male' : 'Female';
+                document.getElementById('view-parent').textContent = p ? p.name : 'N/A';
+                document.getElementById('view-attendance').textContent = this.calculateAttendanceRate(s.id);
+                document.getElementById('view-fee').textContent = s.feesPaid ? 'Paid' : 'Unpaid';
+                document.getElementById('view-fee').className = s.feesPaid ? 'badge badge-success' : 'badge badge-danger';
+                document.getElementById('view-modal').classList.remove('hidden');
+            },
+            closeViewModal: function() { document.getElementById('view-modal').classList.add('hidden'); },
+
+            openEditModal: function(id) {
+                const s = db.students.find(x => x.id === id);
+                if(!s) return;
+                document.getElementById('edit-id').value = s.id;
+                document.getElementById('edit-name').value = s.name;
+                document.getElementById('edit-matric').value = s.matricNo;
+                document.getElementById('edit-dept').value = s.dept;
+                document.getElementById('edit-level').value = s.level;
+                document.getElementById('edit-gender').value = s.gender;
+                const img = s.photo || `https://ui-avatars.com/api/?name=${s.name}&background=10b981&color=fff`;
+                document.getElementById('edit-photo-preview').innerHTML = `<img src="${img}">`;
+                editPhotoData = null; document.getElementById('edit-photo').value = ""; 
+                document.getElementById('edit-modal').classList.remove('hidden');
+            },
+
+            saveStudentEdit: function(e) {
+                e.preventDefault();
+                const id = document.getElementById('edit-id').value;
+                const s = db.students.find(x => x.id === id);
+                if(s) {
+                    s.name = document.getElementById('edit-name').value;
+                    s.matricNo = document.getElementById('edit-matric').value;
+                    s.dept = document.getElementById('edit-dept').value;
+                    s.level = document.getElementById('edit-level').value;
+                    s.gender = document.getElementById('edit-gender').value;
+                    if(editPhotoData) s.photo = editPhotoData; 
+                    this.renderAll();
+                    document.getElementById('edit-modal').classList.add('hidden');
+                    this.toast('Student updated successfully', 'success');
+                }
+            },
+
+            printID: function(id) {
+                const s = db.students.find(x => x.id === id);
+                if(!s) return;
+                const photoSrc = s.photo || `https://ui-voices.com/api/?name=${s.name}&background=10b981&color=fff&size=128`;
+                
+                // GODBLESS BRAND ON ID CARD
+                const cardHTML = `
+                    <div class="id-card">
+                        <!-- Use a very small font size to fit "GODBLESS" on ID card -->
+                        <div class="id-header">GODBLESS HIPS</div>
+                        <div class="id-body">
+                            <div class="id-photo-box"><img src="${photoSrc}" alt="Student"></div>
+                            <div class="id-details">
+                                <div class="id-name" style="font-size: 13px;">${s.name}</div>
+                                <div class="id-row"><span class="id-label">Matric:</span> <span>${s.matricNo}</span></div>
+                                <div class="id-row"><span class="id-label">Dept:</span> <span>${s.dept}</span></div>
+                                <div class="id-row"><span class="id-label">Level:</span> <span>${s.level}</span></div>
+                                <div class="id-row"><span class="id-label">DoB:</span> <span>01 Jan 2000</span></div>
+                            </div>
+                        </div>
+                        <div class="id-footer"><span>Valid: 2023 - 2027</span><span>Authorized Signature</span></div>
+                    </div>
+                `;
+                document.getElementById('id-card-container').innerHTML = cardHTML;
+                document.getElementById('id-card-modal').classList.remove('hidden');
+            },
+
+            // --- CRUD Operations ---
+            addStudent: function(e) {
+                e.preventDefault();
+                const id = 'ST' + Date.now();
+                db.students.push({
+                    id: id, name: document.getElementById('st-name').value, matricNo: document.getElementById('st-matric').value,
+                    gender: document.getElementById('st-gender').value, dept: document.getElementById('st-dept').value,
+                    level: document.getElementById('st-level').value, parentId: document.getElementById('st-parent').value,
+                    photo: currentPhotoData, feesPaid: false
+                });
+                this.renderAll();
+                document.getElementById('student-form').reset();
+                document.getElementById('photo-preview-box').innerHTML = '<span class="text-muted text-sm">No Image</span>';
+                currentPhotoData = null;
+                this.toast('Student Registered', 'success');
+            },
+
+            addParent: function(e) {
+                e.preventDefault();
+                db.parents.push({ id: 'P' + Date.now(), name: document.getElementById('pa-name').value, relation: document.getElementById('pa-relation').value, phone: document.getElementById('pa-phone').value });
+                this.renderAll();
+                document.getElementById('parent-form').reset();
+                this.toast('Parent Added', 'success');
+            },
+
+            addTeacher: function(e) {
+                e.preventDefault();
+                db.teachers.push({ id: 'T' + Date.now(), name: document.getElementById('te-name').value, subject: document.getElementById('te-subject').value });
+                this.renderAll();
+                document.getElementById('teacher-form').reset();
+                this.toast('Teacher Added', 'success');
+            },
+
+            addCourse: function(e) {
+                e.preventDefault();
+                db.courses.push({ code: document.getElementById('c-code').value, title: document.getElementById('c-title').value, teacherId: document.getElementById('c-teacher').value });
+                this.renderAll();
+                document.getElementById('class-form').reset();
+                this.toast('Course Added', 'success');
+            },
+
+            addResult: function(e) {
+                e.preventDefault();
+                db.results.push({ studentId: document.getElementById('res-student').value, courseCode: document.getElementById('res-course').value, grade: document.getElementById('res-grade').value });
+                this.renderResults();
+                document.getElementById('result-form').reset();
+                this.toast('Result Saved', 'success');
+            },
+
+            deleteItem: function(type, id) {
+                if(!confirm('Delete?')) return;
+                if(type === 'student') db.students = db.students.filter(i => i.id !== id);
+                if(type === 'teacher') db.teachers = db.teachers.filter(i => i.id !== id);
+                if(type === 'parent') { 
+                    db.parents = db.parents.filter(i => i.id !== id); 
+                    db.students.forEach(s => { if(s.parentId === id) s.parentId = null; }); 
+                }
+                if(type === 'course') { 
+                    db.courses = db.courses.filter(i => i.code !== id); 
+                    db.results = db.results.filter(r => r.courseCode !== id); 
+                }
+                this.renderAll();
+            },
+
+            // --- Payment Logic ---
+            openPaymentModal: function(studentId) {
+                const s = db.students.find(x => x.id === studentId);
+                if(!s) return;
+                this.currentPayingStudent = s;
+                document.getElementById('pay-student-name').textContent = `Fee for: ${s.name}`;
+                document.getElementById('payment-modal').classList.remove('hidden');
+                this.setPaymentMethod('mtn', document.querySelector('.tab-mtn'));
+            },
+            closePaymentModal: function() { document.getElementById('payment-modal').classList.add('hidden'); },
+            setPaymentMethod: function(method, tabElement) {
+                this.paymentMethod = method;
+                document.querySelectorAll('.method-tab').forEach(el => el.classList.remove('active'));
+                if(tabElement) tabElement.classList.add('active');
+                if (method === 'bank') { document.getElementById('form-momo').classList.add('hidden'); document.getElementById('form-bank').classList.remove('hidden'); } 
+                else { document.getElementById('form-bank').classList.add('hidden'); document.getElementById('form-momo').classList.remove('hidden'); }
+            },
+            processPayment: function(e) {
+                e.preventDefault();
+                const btn = document.getElementById('btn-pay-confirm');
+                btn.disabled = true; 
+                document.getElementById('pay-text').style.display = none';
+                document.getElementById('pay-loader').style.display =block';
+                setTimeout(() => {
+                    this.currentPayingStudent.feesPaid = true;
+                    this.closePaymentModal();
+                    this.renderFees(); 
+                    this.updateDashboard();
+                    this.toast('Payment Successful', 'success');
+                    btn.disabled = false; 
+                    document.getElementById('pay-text').style.display = inline;
+                    document.getElementById('pay-loader').style.display = none;
+                }, 1500);
+            },
+
+            // --- Renders ---
+            renderAll: function() {
+                // Admin Renders
+                if(currentUser && currentUser.role === 'admin') {
+                    this.updateDashboard(); 
+                    this.renderStudents(); 
+                    this.renderTeachers(); 
+                    this.renderParents(); 
+                    this.renderCourses(); 
+                    this.renderResults(); 
+                    this.renderFees(); 
+                    if(!document.getElementById('view-attendance').classList.contains('hidden')) this.loadAttendance();
+                }
+                // Parent Render
+                if(currentUser && currentUser.role === 'parent') {
+                    this.renderParentDashboard();
+                }
+                
+                this.populateDropdowns();
+            },
+
+            updateDashboard: function() {
+                document.getElementById('dash-students').textContent = db.students.length;
+                document.getElementById('dash-teachers').textContent = db.teachers.length;
+                document.getElementById('dash-fees').textContent = db.students.filter(s => !s.feesPaid).length;
+            },
+
+            renderStudents: function() {
+                const tbody = document.querySelector('#students-table tbody');
+                tbody.innerHTML = db.students.map(s => {
+                    const p = db.parents.find(x => x.id === s.parentId);
+                    const img = s.photo || `https://ui-avatars.com/?name=${s.name}&background=10b981&color=fff&size=128`;
+                    return `<tr>
+                        <td><img src="${img}" class="student-thumb"></td>
+                        <td class="font-bold">${s.matricNo}</td>
+                        <td>${s.name}</td>
+                        <td>${s.dept}</td>
+                        <td>${p ? p.name : '-'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline" title="View" onclick="app.viewStudent('${s.id}')"><i class="ph ph-eye"></i></button>
+                            <button class="btn btn-sm btn-primary" title="Edit" onclick="app.openEditModal('${s.id}')"><i class="ph-pencil"></i></button>
+                            <button class="btn btn-success" title="Print ID" onclick="app.printID('${s.id}')"><i class="ph-identification-card"></i></button>
+                            <button class="btn btn-danger" title="Delete" onclick="app.deleteItem('student', '${s.id}')"><i class="ph-trash"></i></button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            },
+            renderTeachers: function() { 
+                document.querySelector('#teachers-table tbody').innerHTML = db.teachers.map(t => 
+                    `<tr><td>${t.id}</td><td>${t.name}</td><td>${t.subject}</td><td><button class="btn btn-sm btn-danger" onclick="app.deleteItem('teacher', '${t.id}')"><i class="ph ph-trash"></i></button></td></tr>`
+                ).join(''); 
+            },
+            renderParents: function() { 
+                document.querySelector('#parents-table tbody').innerHTML = db.parents.map(p => 
+                    `<tr><td>${p.name}</td><td>${p.relation}</td><td>${p.phone}</td><td><button class="btn btn-sm btn-danger" onclick="app.deleteItem('parent', '${p.id}')"><i class="ph ph-trash"></i></button></td></tr>`
+                ).join(''); 
+            },
+            renderCourses: function() { 
+                document.querySelector('#courses-table tbody').innerHTML = db.courses.map(c => { 
+                    const t = db.teachers.find(x => x.id === c.teacherId); 
+                    return `<tr>
+                        <td>${c.code}</td><td>${c.title}</td><td>${t ? t.name : 'Unassigned'}</td><td><button class="btn btn-sm btn-danger" onclick="app.deleteItem('course', '${c.code}')"><i class="ph ph-trash"></i></button></td></tr>`; 
+                }).join(''); 
+            },
+            renderResults: function() { 
+                document.querySelector('#results-table tbody').innerHTML = db.results.map(r => { 
+                    const s = db.students.find(x => x.id === r.studentId), c = db.courses.find(x => x.code === r.courseCode); 
+                    return `<tr><td>${s ? s.name : 'Unknown'}</td><td>${c ? c.title : 'Unknown'}</td><td>${r.grade}</td></tr>`; 
+                }).join(''); 
+            },
+            renderFees: function() { 
+                document.querySelector('#fees-table tbody').innerHTML = db.students.map(s => { 
+                    const p = db.parents.find(x => x.id === s.parentId); 
+                    return `<tr>
+                        <td>${s.name}</td><td class="font-bold">${s.matricNo}</td><td>${p ? p.name : 'N/A'}</td>
+                        <td><span class="badge ${s.feesPaid ? 'badge-success' : 'badge-danger'}">${s.feesPaid ? 'Paid' : 'Unpaid'}</span></td>
+                        <td>${s.feesPaid ? `<button class="btn btn-sm btn-outline" disabled>Paid</button>` : `<button class="btn btn-primary" onclick="app.openPaymentModal('${s.id}')">Pay Fee</button>`}</td>
+                    </tr>`; 
+                }).join(''); 
+            },
+            populateDropdowns: function() {
+                document.getElementById('st-parent').innerHTML = '<option value="">-- Select Parent --</option>' + db.parents.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                document.getElementById('c-teacher').innerHTML = '<option value="">-- Select Teacher --</option>' + db.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+                document.getElementById('res-student').innerHTML = '<option value="">Select Student</option>' + db.students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+                document.getElementById('res-course').innerHTML = '<option value="">Select Course</option>' + db.courses.map(c => `<option value="${c.code}">${c.title}</option>`).join('');
+            },
+
+            toast: function(msg, type = 'success') {
+                const container = document.getElementById('toast-container'), el = document.createElement('div');
+                el.className = `toast ${type}`;
+                el.innerHTML = `<i class="ph ${type === 'success' ? 'ph-check-circle' : 'ph-warning-circle'}"></i> <span>${msg}</span>`;
+                container.appendChild(el);
+                setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+            },
+
+            bindEvents: function() {
+                document.getElementById('login-form').addEventListener('submit', (e) => this.login(e));
+                document.getElementById('student-form').addEventListener('submit', (e) => this.addStudent(e));
+                document.getElementById('parent-form').addEventListener('submit', (e) => this.addParent(e));
+                document.getElementById('teacher-form').addEventListener('submit', (e) => this.addTeacher(e));
+                document.getElementById('class-form').addEventListener('submit', (e) => this.addCourse(e));
+                document.getElementById('result-form').addEventListener('submit', (e) => this.addResult(e));
+                document.getElementById('toggle-sidebar').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>
+</body>
+</html>
